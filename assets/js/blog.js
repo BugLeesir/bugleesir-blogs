@@ -445,10 +445,11 @@
     var items = Array.prototype.slice.call(page.querySelectorAll('[data-archive-item]'));
     var sections = Array.prototype.slice.call(page.querySelectorAll('[data-archive-year-section]'));
     var filters = Array.prototype.slice.call(page.querySelectorAll('[data-archive-filter]'));
-    var yearLinks = Array.prototype.slice.call(page.querySelectorAll('[data-archive-year-link]'));
+    var yearButtons = Array.prototype.slice.call(page.querySelectorAll('[data-archive-year]'));
     var count = page.querySelector('[data-archive-count]');
     var empty = page.querySelector('[data-archive-empty]');
     var activeFilter = 'all';
+    var activeYear = 'all';
 
     items.forEach(function (item) {
       var category = categoryFor({ title: item.dataset.title, tags: (item.dataset.tags || '').split(',') });
@@ -461,47 +462,44 @@
       var visible = 0;
       items.forEach(function (item) {
         var categoryMatches = activeFilter === 'all' || item.dataset.category === activeFilter;
+        var yearMatches = activeYear === 'all' || item.dataset.year === activeYear;
         var textMatches = !term || (item.dataset.title + ' ' + item.dataset.tags + ' ' + item.dataset.year + ' ' + item.dataset.category).toLowerCase().indexOf(term) > -1;
-        item.hidden = !(categoryMatches && textMatches);
+        item.hidden = !(categoryMatches && yearMatches && textMatches);
         if (!item.hidden) visible += 1;
       });
       sections.forEach(function (section) {
         section.hidden = !section.querySelector('[data-archive-item]:not([hidden])');
       });
-      yearLinks.forEach(function (link) {
-        var section = page.querySelector(link.getAttribute('href'));
-        link.hidden = !section || section.hidden;
-      });
       count.textContent = visible;
       empty.hidden = visible > 0;
-      filters.forEach(function (button) { button.classList.toggle('is-active', button.dataset.archiveFilter === activeFilter); });
+      filters.forEach(function (button) {
+        var active = button.dataset.archiveFilter === activeFilter;
+        button.classList.toggle('is-active', active);
+        button.setAttribute('aria-pressed', String(active));
+      });
+      yearButtons.forEach(function (button) {
+        var active = button.dataset.archiveYear === activeYear;
+        button.classList.toggle('is-active', active);
+        button.setAttribute('aria-pressed', String(active));
+      });
     }
 
     input.addEventListener('input', applyFilters);
     filters.forEach(function (button) {
       button.addEventListener('click', function () { activeFilter = button.dataset.archiveFilter; applyFilters(); });
     });
-    page.querySelector('[data-archive-reset]').addEventListener('click', function () {
-      input.value = '';
-      activeFilter = 'all';
-      applyFilters();
-      input.focus();
+    yearButtons.forEach(function (button) {
+      button.addEventListener('click', function () { activeYear = button.dataset.archiveYear; applyFilters(); });
     });
-    yearLinks.forEach(function (link) {
-      link.addEventListener('click', function () {
-        yearLinks.forEach(function (item) { item.classList.toggle('is-active', item === link); });
+    page.querySelectorAll('[data-archive-reset]').forEach(function (button) {
+      button.addEventListener('click', function () {
+        input.value = '';
+        activeFilter = 'all';
+        activeYear = 'all';
+        applyFilters();
+        input.focus();
       });
     });
-
-    if ('IntersectionObserver' in window) {
-      var observer = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          yearLinks.forEach(function (link) { link.classList.toggle('is-active', link.getAttribute('href') === '#' + entry.target.id); });
-        });
-      }, { rootMargin: '-12% 0px -72% 0px' });
-      sections.forEach(function (section) { observer.observe(section); });
-    } else if (yearLinks[0]) yearLinks[0].classList.add('is-active');
 
     var requestedTag = new URLSearchParams(window.location.search).get('tag');
     if (requestedTag) input.value = requestedTag;

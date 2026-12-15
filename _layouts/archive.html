@@ -8,74 +8,81 @@ lightbox: false
 {%- assign archive_years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" -%}
 {%- assign first_year = site.posts.last.date | date: '%Y' -%}
 {%- assign latest_year = site.posts.first.date | date: '%Y' -%}
-<div class="archive-page" data-archive-page>
-  <section class="archive-hero">
-    <div class="archive-hero__copy">
-      <span class="section-kicker">THE ARCHIVE · {{ first_year }}—{{ latest_year }}</span>
-      <h1>时间向前，<br><span>思考留下。</span></h1>
-      <p>这里收录所有公开笔记。每一次解决问题的过程，<br>都是值得重新翻阅的路径。</p>
+<div class="archive-page archive-page--index" data-archive-page>
+  <section class="archive-masthead">
+    <div class="archive-masthead__copy">
+      <div class="archive-masthead__badge"><i></i> KNOWLEDGE ARCHIVE <span>/</span> {{ first_year }}—{{ latest_year }}</div>
+      <h1>文章归档<span>.</span></h1>
+      <p>把散落的灵感与经验，整理成可检索的知识索引。</p>
+      <div class="archive-masthead__meta"><span>{{ site.posts.size }} 篇公开笔记</span><i></i><span>{{ archive_years.size }} 个年度</span><i></i><span>持续更新</span></div>
     </div>
-    <div class="archive-hero__summary">
-      <div class="archive-hero__count"><strong>{{ site.posts.size }}</strong><span>篇公开笔记</span></div>
-      <div class="archive-hero__range"><span>RECORDED SINCE</span><strong>{{ first_year }}</strong><i></i><small>持续记录，保持更新</small></div>
-    </div>
-  </section>
-
-  <section class="archive-browser" aria-label="文章归档浏览器">
-    <div class="archive-toolbar">
-      <label class="archive-search">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-        <input type="search" placeholder="搜索归档文章…" autocomplete="off" data-archive-search aria-label="搜索归档文章">
-        <kbd>/</kbd>
-      </label>
-      <div class="archive-result-count"><strong data-archive-count>{{ site.posts.size }}</strong><span>篇匹配文章</span></div>
-    </div>
-    <div class="archive-filters" role="group" aria-label="筛选归档分类">
-      <span>分类</span>
-      <button class="is-active" type="button" data-archive-filter="all">全部</button>
-      <button type="button" data-archive-filter="开发技术">开发技术</button>
-      <button type="button" data-archive-filter="算法练习">算法练习</button>
-      <button type="button" data-archive-filter="效率工具">效率工具</button>
-      <button type="button" data-archive-filter="数字生活">数字生活</button>
-    </div>
-
-    <div class="archive-layout">
-      <aside class="archive-years">
-        <span class="section-kicker">BY YEAR</span>
-        <nav aria-label="按年份跳转">
-          {%- for year in archive_years -%}
-          <a href="#year-{{ year.name }}" data-archive-year-link><span>{{ year.name }}</span><small>{{ year.size }}</small></a>
+    <div class="archive-overview">
+      <div class="archive-overview__top"><span>CONTENT OVERVIEW</span><span>ALL TIME</span></div>
+      <div class="archive-overview__body">
+        <div class="archive-overview__total"><strong>{{ site.posts.size }}</strong><span>TOTAL ENTRIES</span></div>
+        <div class="archive-chart" aria-label="各年份文章数量">
+          {%- for year in archive_years reversed -%}
+          {%- assign bar_height = year.size | times: 3 | plus: 10 -%}
+          <span title="{{ year.name }} 年：{{ year.size }} 篇"><i style="height: {{ bar_height }}px"></i><small>'{{ year.name | slice: 2, 2 }}</small></span>
           {%- endfor -%}
-        </nav>
-        <p>不止于记录答案，<br>也记录答案出现的过程。</p>
-      </aside>
-
-      <div class="archive-timeline">
-        {%- for year in archive_years -%}
-        <section class="archive-year" id="year-{{ year.name }}" data-archive-year-section>
-          <header class="archive-year__heading"><h2>{{ year.name }}</h2><span>{{ year.size }} 篇记录</span></header>
-          <div class="archive-year__list">
-            {%- for post in year.items -%}
-            {%- assign content_size = post.content | size -%}
-            {%- assign read_time = content_size | divided_by: 450 | plus: 1 -%}
-            <article class="archive-item" data-archive-item data-title="{{ post.title | escape }}" data-tags="{{ post.tags | join: ',' | escape }}" data-year="{{ year.name }}">
-              <a class="archive-item__link" href="{{ post.url | relative_url }}">
-                <time datetime="{{ post.date | date_to_xmlschema }}"><strong>{{ post.date | date: '%m.%d' }}</strong><span>{{ post.date | date: '%a' }}</span></time>
-                <div class="archive-item__content">
-                  <div class="archive-item__meta"><span data-archive-category>开发技术</span><i></i><span>{{ read_time }} 分钟阅读</span></div>
-                  <h3>{{ post.title }}</h3>
-                  <p>{{ post.excerpt | strip_html | strip_newlines | strip | truncate: 90 | default: '打开这篇笔记，查看完整的实践过程与经验总结。' }}</p>
-                </div>
-                <span class="archive-item__arrow"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              </a>
-            </article>
-            {%- endfor -%}
-          </div>
-        </section>
-        {%- endfor -%}
-        <div class="archive-empty" data-archive-empty hidden><span>NO MATCHES</span><h2>没有找到相关文章</h2><p>换一个关键词或分类试试。</p><button type="button" data-archive-reset>清除筛选</button></div>
+        </div>
       </div>
     </div>
   </section>
+
+  <section class="archive-command" aria-label="归档搜索与筛选">
+    <div class="archive-command__main">
+      <label class="archive-search">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <input type="search" placeholder="搜索标题、标签或年份…" autocomplete="off" data-archive-search aria-label="搜索归档文章">
+        <kbd>/</kbd>
+      </label>
+      <div class="archive-result-count"><strong data-archive-count>{{ site.posts.size }}</strong><span>/ {{ site.posts.size }} 篇</span></div>
+    </div>
+    <div class="archive-command__row">
+      <div class="archive-filters" role="group" aria-label="筛选归档分类">
+        <span>分类</span>
+        <button class="is-active" type="button" data-archive-filter="all">全部</button>
+        <button type="button" data-archive-filter="开发技术">开发技术</button>
+        <button type="button" data-archive-filter="算法练习">算法练习</button>
+        <button type="button" data-archive-filter="效率工具">效率工具</button>
+        <button type="button" data-archive-filter="数字生活">数字生活</button>
+      </div>
+      <button class="archive-clear" type="button" data-archive-reset><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 5h12M8 3h4m-6 2 1 12h6l1-12M8.5 8v5m3-5v5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>重置</button>
+    </div>
+    <div class="archive-year-filters" role="group" aria-label="筛选归档年份">
+      <span>年份</span>
+      <button class="is-active" type="button" data-archive-year="all">全部年份</button>
+      {%- for year in archive_years -%}
+      <button type="button" data-archive-year="{{ year.name }}">{{ year.name }}<small>{{ year.size }}</small></button>
+      {%- endfor -%}
+    </div>
+  </section>
+
+  <div class="archive-index-heading"><span>ARTICLE INDEX</span><p>按发布时间倒序排列</p></div>
+  <main class="archive-index">
+    {%- for year in archive_years -%}
+    <section class="archive-year" id="year-{{ year.name }}" data-archive-year-section>
+      <header class="archive-year__heading"><div><span>YEAR</span><h2>{{ year.name }}</h2></div><span>{{ year.size }} ENTRIES</span></header>
+      <div class="archive-index__columns" aria-hidden="true"><span>日期</span><span>文章标题</span><span>分类</span><span>阅读时间</span><span></span></div>
+      <div class="archive-year__list">
+        {%- for post in year.items -%}
+        {%- assign content_size = post.content | size -%}
+        {%- assign read_time = content_size | divided_by: 450 | plus: 1 -%}
+        <article class="archive-item" data-archive-item data-title="{{ post.title | escape }}" data-tags="{{ post.tags | join: ',' | escape }}" data-year="{{ year.name }}">
+          <a class="archive-item__link" href="{{ post.url | relative_url }}">
+            <time datetime="{{ post.date | date_to_xmlschema }}"><strong>{{ post.date | date: '%m.%d' }}</strong><span>{{ post.date | date: '%a' }}</span></time>
+            <div class="archive-item__title"><h3>{{ post.title }}</h3></div>
+            <span class="archive-item__category" data-archive-category>开发技术</span>
+            <span class="archive-item__reading">{{ read_time }} 分钟</span>
+            <span class="archive-item__arrow"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+        </article>
+        {%- endfor -%}
+      </div>
+    </section>
+    {%- endfor -%}
+    <div class="archive-empty" data-archive-empty hidden><span>NO MATCHES</span><h2>没有找到相关文章</h2><p>换一个关键词，或重置当前筛选条件。</p><button type="button" data-archive-reset>清除全部筛选</button></div>
+  </main>
 </div>
 {{ content }}
