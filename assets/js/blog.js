@@ -322,7 +322,13 @@
     });
     document.addEventListener('keydown', function (event) {
       var tag = document.activeElement && document.activeElement.tagName;
-      if (((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') || (event.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA')) {
+      var archiveSearch = document.querySelector('[data-archive-search]');
+      if (event.key === '/' && archiveSearch && tag !== 'INPUT' && tag !== 'TEXTAREA') {
+        event.preventDefault();
+        archiveSearch.focus();
+        return;
+      }
+      if (((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') || (event.key === '/' && !archiveSearch && tag !== 'INPUT' && tag !== 'TEXTAREA')) {
         event.preventDefault();
         palette.hidden ? open() : close();
       }
@@ -432,6 +438,76 @@
     }
   }
 
+  function initArchive() {
+    var page = document.querySelector('[data-archive-page]');
+    if (!page) return;
+    var input = page.querySelector('[data-archive-search]');
+    var items = Array.prototype.slice.call(page.querySelectorAll('[data-archive-item]'));
+    var sections = Array.prototype.slice.call(page.querySelectorAll('[data-archive-year-section]'));
+    var filters = Array.prototype.slice.call(page.querySelectorAll('[data-archive-filter]'));
+    var yearLinks = Array.prototype.slice.call(page.querySelectorAll('[data-archive-year-link]'));
+    var count = page.querySelector('[data-archive-count]');
+    var empty = page.querySelector('[data-archive-empty]');
+    var activeFilter = 'all';
+
+    items.forEach(function (item) {
+      var category = categoryFor({ title: item.dataset.title, tags: (item.dataset.tags || '').split(',') });
+      item.dataset.category = category;
+      item.querySelector('[data-archive-category]').textContent = category;
+    });
+
+    function applyFilters() {
+      var term = input.value.trim().toLowerCase();
+      var visible = 0;
+      items.forEach(function (item) {
+        var categoryMatches = activeFilter === 'all' || item.dataset.category === activeFilter;
+        var textMatches = !term || (item.dataset.title + ' ' + item.dataset.tags + ' ' + item.dataset.year + ' ' + item.dataset.category).toLowerCase().indexOf(term) > -1;
+        item.hidden = !(categoryMatches && textMatches);
+        if (!item.hidden) visible += 1;
+      });
+      sections.forEach(function (section) {
+        section.hidden = !section.querySelector('[data-archive-item]:not([hidden])');
+      });
+      yearLinks.forEach(function (link) {
+        var section = page.querySelector(link.getAttribute('href'));
+        link.hidden = !section || section.hidden;
+      });
+      count.textContent = visible;
+      empty.hidden = visible > 0;
+      filters.forEach(function (button) { button.classList.toggle('is-active', button.dataset.archiveFilter === activeFilter); });
+    }
+
+    input.addEventListener('input', applyFilters);
+    filters.forEach(function (button) {
+      button.addEventListener('click', function () { activeFilter = button.dataset.archiveFilter; applyFilters(); });
+    });
+    page.querySelector('[data-archive-reset]').addEventListener('click', function () {
+      input.value = '';
+      activeFilter = 'all';
+      applyFilters();
+      input.focus();
+    });
+    yearLinks.forEach(function (link) {
+      link.addEventListener('click', function () {
+        yearLinks.forEach(function (item) { item.classList.toggle('is-active', item === link); });
+      });
+    });
+
+    if ('IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          yearLinks.forEach(function (link) { link.classList.toggle('is-active', link.getAttribute('href') === '#' + entry.target.id); });
+        });
+      }, { rootMargin: '-12% 0px -72% 0px' });
+      sections.forEach(function (section) { observer.observe(section); });
+    } else if (yearLinks[0]) yearLinks[0].classList.add('is-active');
+
+    var requestedTag = new URLSearchParams(window.location.search).get('tag');
+    if (requestedTag) input.value = requestedTag;
+    applyFilters();
+  }
+
   function initArticleTools() {
     var progress = document.querySelector('[data-reading-progress]');
     var article = document.querySelector('.layout--article');
@@ -510,5 +586,6 @@
   initSearch();
   initHome();
   initReader();
+  initArchive();
   initArticleTools();
 })();
