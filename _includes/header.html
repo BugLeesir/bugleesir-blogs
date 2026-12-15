@@ -1,44 +1,40 @@
-{%- if include.theme == 'dark' -%}
-  <header class="header header--dark" {%- if include.background -%} style="background: {{ include.background }};" {%- endif -%}>
-{%- elsif include.theme == 'light' -%}
-  <header class="header header--light" {%- if include.background -%} style="background: {{ include.background }};" {%- endif -%}>
-{%- else -%}
-  <header class="header" {%- if include.background -%} style="background: {{ include.background }};" {%- endif -%}>
-{%- endif -%}
-    <div class="main">
-      <div class="header__title">
-        <div class="header__brand">
-          {%- include svg/logo.svg -%}
-          {%- assign _paths_root = site.paths.root | default: site.data.variables.default.paths.root  -%}
-          {%- include snippets/get-nav-url.html path=_paths_root -%}
-          {%- if site.title -%}
-            <a title="{%- if site.description -%}{{ site.description }}{%- endif -%}" href="{{ __return }}">{{ site.title }}</a>
-          {%- endif -%}
-        </div>
-        {%- if site.search.provider -%}
-          <button class="button button--secondary button--circle search-button js-search-toggle"><i class="fas fa-search"></i></button>
-        {%- endif -%}
-      </div>
-      {%- if site.data.navigation.header -%}
-      <nav class="navigation">
-        <ul>
-          {%- for _item in site.data.navigation.header -%}
-            {%- include snippets/get-nav-url.html path=_item.url -%}
-            {%- assign _nav_url = __return -%}
-            {%- include snippets/get-nav-url.html path=page.url -%}
-            {%- assign _page_url = __return -%}
-            {%- include snippets/get-string-from-locale-config.html locale=_item.titles -%}
-            {%- if _nav_url == _page_url or page.nav_key and _item.key and page.nav_key == _item.key -%}
-              <li class="navigation__item navigation__item--active"><a href="{{ _nav_url }}">{%- if _item.title -%}{{ _item.title }}{%- else -%}{{ __return }}{%- endif -%}</a></li>
-            {%- else -%}
-              <li class="navigation__item"><a href="{{ _nav_url }}">{%- if _item.title -%}{{ _item.title }}{%- else -%}{{ __return }}{%- endif -%}</a></li>
-            {%- endif -%}
-          {%- endfor -%}
-          {%- if site.search.provider -%}
-            <li><button class="button button--secondary button--circle search-button js-search-toggle"><i class="fas fa-search"></i></button></li>
-          {%- endif -%}
-        </ul>
-      </nav>
-      {%- endif -%}
+<header class="site-nav" data-site-header>
+  <div class="site-nav__inner">
+    <a class="site-brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }}首页">
+      <span class="site-brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" fill="none"><path d="M12 9v19h13" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29" cy="11" r="3" fill="currentColor"/></svg>
+      </span>
+      <span class="site-brand__name">Lee's Blog<small>NOTES &amp; IDEAS</small></span>
+    </a>
+
+    <nav class="site-nav__links" aria-label="主导航">
+      <a href="{{ '/' | relative_url }}" {% if page.url == '/' %}class="is-active" aria-current="page"{% endif %}>首页</a>
+      <a href="{{ '/archive.html' | relative_url }}" {% if page.url == '/archive.html' or page.type == 'article' %}class="is-active" aria-current="page"{% endif %}>文章</a>
+      <a href="{{ '/about.html' | relative_url }}" {% if page.url == '/about.html' %}class="is-active" aria-current="page"{% endif %}>关于</a>
+    </nav>
+
+    <div class="site-nav__actions">
+      <button class="nav-search" type="button" data-search-open aria-label="搜索文章">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span>搜索</span><kbd>⌘ K</kbd>
+      </button>
+      <button class="nav-icon-button" type="button" data-theme-toggle aria-label="切换深浅色模式" title="切换深浅色模式">
+        <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </button>
+      <a class="nav-write-button" href="{{ '/studio.html' | relative_url }}">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m14.5 5.5 4 4M4 20l3.5-.7L19 7.8a1.4 1.4 0 0 0 0-2l-.8-.8a1.4 1.4 0 0 0-2 0L4.7 16.5 4 20Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>写文章</span>
+      </a>
+      <button class="nav-icon-button nav-menu-button" type="button" data-menu-toggle aria-label="打开导航菜单" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 8h14M5 16h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
     </div>
-  </header>
+  </div>
+  <nav class="site-nav__mobile" data-mobile-menu aria-label="移动端导航">
+    <a href="{{ '/' | relative_url }}">首页</a>
+    <a href="{{ '/archive.html' | relative_url }}">全部文章</a>
+    <a href="{{ '/about.html' | relative_url }}">关于我</a>
+    <a href="{{ '/studio.html' | relative_url }}">写作工作台</a>
+  </nav>
+</header>

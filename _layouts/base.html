@@ -18,6 +18,27 @@ layout: none
     <div class="root" data-is-touch="false">
       {{ content }}
     </div>
+    <div class="search-palette" data-search-palette hidden>
+      <button class="search-palette__backdrop" type="button" data-search-close aria-label="关闭搜索"></button>
+      <section class="search-palette__panel" role="dialog" aria-modal="true" aria-label="搜索博客文章">
+        <div class="search-palette__input">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <input type="search" placeholder="搜索标题、摘要或标签…" autocomplete="off" data-search-input aria-label="搜索文章">
+          <button type="button" data-search-close>ESC</button>
+        </div>
+        <div class="search-palette__results" data-search-results></div>
+        <div class="search-palette__footer"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>↵</kbd> 打开文章</span><span>共 {{ site.posts.size }} 篇公开笔记</span></div>
+      </section>
+    </div>
+    <div class="site-toast" data-site-toast role="status" aria-live="polite"></div>
+    <script>
+      window.BLOG_SETTINGS = { baseurl: {{ site.baseurl | default: '' | jsonify }}, repository: {{ site.repository | jsonify }}, branch: {{ site.repository_tree | jsonify }} };
+      window.BLOG_STATIC_POSTS = [
+        {%- for post in site.posts -%}
+        { title: {{ post.title | jsonify }}, url: {{ post.url | relative_url | jsonify }}, date: {{ post.date | date: '%Y-%m-%d' | jsonify }}, excerpt: {{ post.excerpt | strip_html | strip_newlines | strip | truncate: 160 | jsonify }}, tags: {{ post.tags | jsonify }} }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ];
+    </script>
     <script>
       {%- include scripts/common.js -%}
     </script>

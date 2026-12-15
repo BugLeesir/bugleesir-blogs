@@ -1,74 +1,29 @@
 ---
-layout: article
-titles:
-  # @start locale config
-  en      : &EN       About
-  en-GB   : *EN
-  en-US   : *EN
-  en-CA   : *EN
-  en-AU   : *EN
-  zh-Hans : &ZH_HANS  关于
-  zh      : *ZH_HANS
-  zh-CN   : *ZH_HANS
-  zh-SG   : *ZH_HANS
-  zh-Hant : &ZH_HANT  關於
-  zh-TW   : *ZH_HANT
-  zh-HK   : *ZH_HANT
-  ko      : &KO       소개
-  ko-KR   : *KO
-  fr      : &FR       À propos
-  fr-BE   : *FR
-  fr-CA   : *FR
-  fr-CH   : *FR
-  fr-FR   : *FR
-  fr-LU   : *FR
-  # @end locale config
-key: page-about
+layout: page
+title: 关于我
+article_header: false
+full_width: true
+comment: false
+lightbox: false
 ---
-
-![TeXt Theme](https://raw.githubusercontent.com/kitian616/jekyll-TeXt-theme/master/screenshots/TeXt-home.jpg)
-
-TeXt is a super customizable Jekyll theme for personal site, team site, blog, project, documentation, etc. Similar to iOS 11 style, it has large and prominent titles, round buttons and cards.
-
-```javascript
-(() => console.log('Hello, World!'))();
-```
-
-## Features
-
-- Responsive
-- Semantic HTML
-- Skins
-- Highlight Theme
-- Internationalization
-- Search
-- Table of contents
-- Authors
-- Additional styles (alert, tag, image, icon, button, grid, etc)
-- Extensions (audios, videos, slides, demos)
-- Markdown enhancements ([MathJax](https://www.mathjax.org/), [mermaid](https://mermaidjs.github.io/), [chartjs](http://www.chartjs.org/))
-- Sharing ([AddToAny](https://www.addtoany.com/), [AddThis](https://www.addthis.com/))
-- Comments ([Disqus](https://disqus.com/), [Gitalk](https://gitalk.github.io/), [Valine](https://valine.js.org/en/))
-- Pageview ([LeanCloud](https://leancloud.cn/))
-- Analytics ([Google Analytics](https://analytics.google.com/analytics/web/))
-- RSS ([jekyll-feed](https://github.com/jekyll/jekyll-feed))
-
-## Skins
-
-TeXt has 6 built-in skins, you can also set up your own skin.
-
-| `default` | `dark` | `forest` |
-| --- |  --- | --- |
-| ![Default](https://raw.githubusercontent.com/kitian616/jekyll-TeXt-theme/master/screenshots/skins_default.jpg) | ![Dark](https://raw.githubusercontent.com/kitian616/jekyll-TeXt-theme/master/screenshots/skins_dark.jpg) | ![Forest](https://raw.githubusercontent.com/kitian616/jekyll-TeXt-theme/master/screenshots/skins_forest.jpg) |
-
-| `ocean` | `chocolate` | `orange` |
-| --- |  --- | --- |
-| ![Ocean](https://raw.githubusercontent.com/kitian616/jekyll-TeXt-theme/master/screenshots/skins_ocean.jpg) | ![Chocolate](https://raw.githubusercontent.com/kitian616/jekyll-TeXt-theme/master/screenshots/skins_chocolate.jpg) | ![Orange](https://raw.githubusercontent.com/kitian616/jekyll-TeXt-theme/master/screenshots/skins_orange.jpg) |
-
-### Highlight Theme
-
-TeXt use [Tomorrow](https://github.com/chriskempson/tomorrow-theme) as the highlight theme.
-
-| `tomorrow` | `tomorrow-night` | `tomorrow-night-eighties` | `tomorrow-night-blue` | `tomorrow-night-bright` |
-| --- |  --- | --- | --- |  --- |
-| ![Tomorrow](https://raw.githubusercontent.com/kitian616/jekyll-TeXt-theme/master/screenshots/highlight_tomorrow.png) | ![Tomorrow Night](https://raw.githubusercontent.com/kitian616/jekyll-TeXt-theme/master/screenshots/highlight_tomorrow-night.png) | ![Tomorrow Night Eighties](https://raw.githubusercontent.com/kitian616/jekyll-TeXt-theme/master/screenshots/highlight_tomorrow-night-eighties.png) | ![Tomorrow Night Blue](https://raw.githubusercontent.com/kitian616/jekyll-TeXt-theme/master/screenshots/highlight_tomorrow-night-blue.png) | ![Tomorrow Night Bright](https://raw.githubusercontent.com/kitian616/jekyll-TeXt-theme/master/screenshots/highlight_tomorrow-night-bright.png) |
+<div class="about-page">
+  <section class="about-hero">
+    <div class="about-hero__intro">
+      <span class="section-kicker">HELLO, I'M LIYUNRUI</span>
+      <h1>一个喜欢折腾，<br>也愿意<span>把过程写下来</span>的人。</h1>
+      <p>我是 Lee，一名开发者和持续学习者。这里是我存放技术实践、工具经验与生活观察的地方。</p>
+      <div><a class="modern-button modern-button--primary" href="mailto:1007878154@qq.com">和我聊聊</a><a class="modern-button modern-button--text" href="https://github.com/BugLeesir" target="_blank" rel="noopener">GitHub ↗</a></div>
+    </div>
+    <div class="about-hero__portrait" aria-hidden="true"><div><span>L</span><i>↗</i><small>STAY CURIOUS<br>KEEP CREATING</small></div></div>
+  </section>
+  <section class="about-story">
+    <div><span class="section-kicker">WHY I WRITE</span><h2>写作，是另一种<br>理解世界的方式。</h2></div>
+    <div><p>很多知识在“会用”和“真正理解”之间，还差一次清晰的表达。这个博客从记录算法题、环境配置和开发笔记开始，慢慢也装下了对效率工具与数字生活的探索。</p><p>我不追求高深晦涩，只希望每一篇文章都能保留问题的背景、尝试的过程，以及下次真正用得上的答案。如果它恰好也帮到了你，那会是额外的惊喜。</p></div>
+  </section>
+  <section class="about-values">
+    <article><span>01</span><h3>保持好奇</h3><p>对新技术、新工具和陌生领域保留兴趣，也保留亲自试一试的动力。</p></article>
+    <article><span>02</span><h3>注重实践</h3><p>不止收藏一个结论，更关注它如何解决问题，以及过程中有哪些坑。</p></article>
+    <article><span>03</span><h3>长期记录</h3><p>把零散的经验沉淀成可检索、可复用，也能不断更新的知识。</p></article>
+  </section>
+  <section class="about-contact"><div><span class="section-kicker">LET'S CONNECT</span><h2>有一个想法？<br>欢迎和我交流。</h2></div><a href="mailto:1007878154@qq.com"><span>1007878154@qq.com</span><b>↗</b></a></section>
+</div>

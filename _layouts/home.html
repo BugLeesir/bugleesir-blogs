@@ -1,42 +1,114 @@
 ---
-layout: articles
-titles:
-  # @start locale config
-  en      : &EN       Home
-  en-GB   : *EN
-  en-US   : *EN
-  en-CA   : *EN
-  en-AU   : *EN
-  zh-Hans : &ZH_HANS  主页
-  zh      : *ZH_HANS
-  zh-CN   : *ZH_HANS
-  zh-SG   : *ZH_HANS
-  zh-Hant : &ZH_HANT  主頁
-  zh-TW   : *ZH_HANT
-  zh-HK   : *ZH_HANT
-  ko      : &KO       홈
-  ko-KR   : *KO
-  fr      : &FR       Accueil
-  fr-BE   : *FR
-  fr-CA   : *FR
-  fr-CH   : *FR
-  fr-FR   : *FR
-  fr-LU   : *FR
-  # @end locale config
+layout: page
 show_title: false
-articles:
-  data_source: paginator.posts
-  article_type: BlogPosting
-  show_cover: false
-  show_excerpt: true
-  show_readmore: true
-  show_info: true
+article_header: false
+full_width: true
+comment: false
+lightbox: false
 ---
-<div class="layout--home">
-  {%- include paginator.html -%}
-</div>
-<script>
-  {%- include scripts/home.js -%}
-</script>
+{%- assign featured = site.posts | first -%}
+<div class="modern-home">
+  <section class="home-hero">
+    <div class="home-hero__copy">
+      <div class="eyebrow"><span></span> 独立思考 · 长期主义 · 持续创作</div>
+      <h1>把每一次探索，<br>写成<span>清晰的答案。</span></h1>
+      <p class="home-hero__intro">这里记录编程实践、效率工具和数字生活。<br>不追逐热闹的资讯，只沉淀真正有用的经验。</p>
+      <div class="home-hero__actions">
+        <a class="modern-button modern-button--primary" href="#latest">开始阅读<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="modern-button modern-button--text" href="{{ '/about.html' | relative_url }}">认识我<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <div class="home-hero__stats">
+        <div><strong>{{ site.posts.size }}</strong><span>篇原创笔记</span></div>
+        <i></i>
+        <div><strong>{{ site.posts.last.date | date: '%Y' }}</strong><span>开始记录于</span></div>
+        <i></i>
+        <div><strong>∞</strong><span>保持好奇心</span></div>
+      </div>
+    </div>
 
+    <a class="featured-story" href="{{ featured.url | relative_url }}" aria-label="阅读最新文章：{{ featured.title | escape }}">
+      <div class="featured-story__visual">
+        <div class="featured-story__visual-top"><span>FEATURED STORY</span><span>{{ featured.date | date: '%Y.%m.%d' }}</span></div>
+        <div class="featured-story__orbit" aria-hidden="true"><i></i><i></i><i></i><b>↗</b></div>
+        <span class="featured-story__issue">VOL. {{ forloop.index | default: '001' }}</span>
+      </div>
+      <div class="featured-story__body">
+        <div class="featured-story__label"><span>最新发布</span><span data-category-for="{{ featured.title | escape }}">技术笔记</span></div>
+        <h2>{{ featured.title }}</h2>
+        <p>{{ featured.excerpt | strip_html | strip_newlines | strip | truncate: 90 | default: '一篇新的探索笔记，记录问题、过程与答案。' }}</p>
+        <div class="featured-story__more">阅读全文 <span>↗</span></div>
+      </div>
+    </a>
+  </section>
+
+  <div class="curiosity-strip" aria-label="博客主题">
+    <span>CODE</span><i>✳</i><span>CREATE</span><i>✳</i><span>SHARE</span><i>✳</i><span>REPEAT</span><i>✳</i><span>STAY CURIOUS</span>
+  </div>
+
+  <section class="home-posts" id="latest">
+    <div class="section-heading">
+      <div><span class="section-kicker">THE LATEST</span><h2>最近写了什么</h2><p>一些实践、一些折腾，还有一些值得留下的思考。</p></div>
+      <a href="{{ '/archive.html' | relative_url }}">查看全部文章 <span>↗</span></a>
+    </div>
+    <div class="post-filters" role="group" aria-label="按分类筛选文章">
+      <button class="is-active" type="button" data-filter="all">全部</button>
+      <button type="button" data-filter="开发技术">开发技术</button>
+      <button type="button" data-filter="算法练习">算法练习</button>
+      <button type="button" data-filter="效率工具">效率工具</button>
+      <button type="button" data-filter="数字生活">数字生活</button>
+    </div>
+
+    <div class="home-content-grid">
+      <div class="home-posts__main">
+        <div class="local-posts" data-local-posts hidden></div>
+        <div class="post-grid" data-post-grid>
+          {%- for post in site.posts -%}
+          {%- assign card_variant = forloop.index | modulo: 4 -%}
+          {%- assign card_excerpt = post.excerpt | strip_html | strip_newlines | strip | truncate: 110 -%}
+          <article class="post-card{% if forloop.index > 6 %} post-card--hidden{% endif %}" data-post-card data-title="{{ post.title | escape }}" data-tags="{{ post.tags | join: ',' | escape }}" data-index="{{ forloop.index }}">
+            <a class="post-card__visual post-card__visual--{{ card_variant }}" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true">
+              {%- if post.cover -%}<img src="{{ post.cover | relative_url }}" alt="" loading="lazy">{%- else -%}
+              <span class="post-card__visual-label">LEE'S FIELD NOTES</span>
+              <span class="post-card__number">{{ forloop.index | prepend: '00' | slice: -3, 3 }}</span>
+              <svg viewBox="0 0 64 64" fill="none"><path d="M14 46 46 14M20 14h26v26" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="32" r="27" stroke="currentColor" stroke-width="1" stroke-dasharray="2 5"/></svg>
+              {%- endif -%}
+            </a>
+            <div class="post-card__body">
+              <div class="post-card__meta"><span data-post-category>技术笔记</span><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time></div>
+              <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+              <p>{{ card_excerpt | default: '打开这篇笔记，查看完整的实践过程与经验总结。' }}</p>
+              <div class="post-card__footer">
+                {%- assign content_size = post.content | size -%}
+                {%- assign read_time = content_size | divided_by: 450 | plus: 1 -%}
+                <span>{{ read_time }} 分钟阅读</span>
+                <a href="{{ post.url | relative_url }}" aria-label="阅读{{ post.title | escape }}"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              </div>
+            </div>
+          </article>
+          {%- endfor -%}
+        </div>
+        <div class="post-empty" data-post-empty hidden><span>没有找到这个分类的文章</span><button type="button" data-filter-reset>查看全部</button></div>
+        <button class="load-more" type="button" data-load-more><span>浏览更多文章</span><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 8 5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+
+      <aside class="home-sidebar">
+        <section class="about-card">
+          <div class="about-card__top"><div class="about-card__avatar">L<span>.</span></div><div><strong>{{ site.author.name }}</strong><span>DEVELOPER &amp; EXPLORER</span></div></div>
+          <p>你好，我是 Lee。喜欢研究技术如何解决问题，也喜欢把复杂的事情讲得简单一点。</p>
+          <a href="{{ '/about.html' | relative_url }}">更多关于我 <span>↗</span></a>
+        </section>
+        <section class="write-card">
+          <div class="write-card__window"><i></i><i></i><i></i><span>untitled.md</span></div>
+          <div class="write-card__idea"><span>Idea</span><b>→</b><span>Draft</span><b>→</b><span>Story</span></div>
+          <h3>灵感值得被记录</h3><p>在线写作、实时预览、多媒体插入。让下一个想法，从这里开始。</p>
+          <a href="{{ '/studio.html' | relative_url }}">打开写作工作台<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </section>
+        <section class="topics-card">
+          <span class="section-kicker">EXPLORE TOPICS</span><h3>按兴趣探索</h3>
+          <div><button type="button" data-topic-filter="开发技术"># 开发技术</button><button type="button" data-topic-filter="算法练习"># 算法练习</button><button type="button" data-topic-filter="效率工具"># 效率工具</button><button type="button" data-topic-filter="数字生活"># 数字生活</button></div>
+        </section>
+      </aside>
+    </div>
+  </section>
+</div>
 {{ content }}

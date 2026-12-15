@@ -1,37 +1,20 @@
-
-<footer class="footer py-4 js-page-footer">
-  <div class="main">
-
-    {%- assign _site_author = site.author -%}
-    {%- if _site_author.type == 'organization' -%}
-      {%- assign _site_author_itemtype = 'http://schema.org/Organization' -%}
-    {%- else -%}
-      {%- assign _site_author_itemtype = 'http://schema.org/Person' -%}
-    {%- endif -%}
-
-    <div itemscope itemtype="{{ _site_author_itemtype }}">
-      <meta itemprop="name" content="{{ _site_author.name }}">
-      {%- assign _site_author_url = _site_author.url | default: '/'-%}
-      {%- include snippets/get-nav-url.html path=_site_author_url -%}
-      {%- assign _site_author_url = __return -%}
-      <meta itemprop="url" content="{{ _site_author_url }}">
-      {%- if _site_author.bio -%}
-        <meta itemprop="description" content="{{ _site_author.bio }}">
-      {%- endif -%}
-      <div class="footer__author-links">
-        {%- include author-links.html author=_site_author -%}
-      </div>
+<footer class="site-footer js-page-footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__statement">
+      <a class="site-brand site-brand--footer" href="{{ '/' | relative_url }}">
+        <span class="site-brand__mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M12 9v19h13" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29" cy="11" r="3" fill="currentColor"/></svg></span>
+        <span class="site-brand__name">Lee's Blog<small>NOTES &amp; IDEAS</small></span>
+      </a>
+      <p>保持好奇，持续记录。<br>把复杂的知识，写成清晰的答案。</p>
     </div>
-    {%- include snippets/get-locale-string.html key='COPYRIGHT_DATES' -%}
-    {%- assign _locale_copyright_dates = __return -%}
-    <div class="site-info mt-2">
-      <div>
-        {%- include snippets/get-locale-string.html key='COPYRIGHT_DATES' -%}
-        {%- assign _locale_copyright_dates = __return -%}
-        © {{ site.title }} {{ _locale_copyright_dates }},
-        Powered by <a title="Jekyll is a simple, blog-aware, static site generator." href="http://jekyllrb.com/">Jekyll</a> & <a
-        title="TeXt is a super customizable Jekyll theme." href="https://github.com/kitian616/jekyll-TeXt-theme">TeXt Theme</a>.
-      </div>
+    <div class="site-footer__links">
+      <div><span>探索</span><a href="{{ '/archive.html' | relative_url }}">文章归档</a><a href="{{ '/about.html' | relative_url }}">关于我</a></div>
+      <div><span>创作</span><a href="{{ '/studio.html' | relative_url }}">写作工作台</a><a href="{{ '/feed.xml' | relative_url }}">RSS 订阅</a></div>
+      <div><span>联系</span><a href="https://github.com/{{ site.author.github }}" target="_blank" rel="noopener">GitHub</a><a href="mailto:{{ site.author.email }}">发送邮件</a></div>
     </div>
+  </div>
+  <div class="site-footer__bottom">
+    <span>© {{ 'now' | date: '%Y' }} {{ site.author.name }} · 用好奇心驱动，用文字沉淀</span>
+    <button type="button" data-back-to-top>回到顶部 <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 12 5-5 5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </div>
 </footer>
