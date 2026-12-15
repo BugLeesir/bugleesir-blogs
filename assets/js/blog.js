@@ -161,7 +161,7 @@
         i += 1;
         while (i < lines.length && !/^```/.test(lines[i].trim())) { codeLines.push(lines[i]); i += 1; }
         i += 1;
-        html.push('<div class="md-code"><div class="md-code__bar"><span>' + escapeHTML(language || 'text') + '</span><button type="button" data-code-copy>复制代码</button></div><pre><code>' + escapeHTML(codeLines.join('\n')) + '</code></pre></div>');
+        html.push('<div class="md-code modern-code-block"><div class="code-header"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-language">' + escapeHTML(language || 'text') + '</span><button class="code-copy" type="button" data-code-copy><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor"/><path d="M10.5 5.5v-2a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2" stroke="currentColor" stroke-linecap="round"/></svg><span data-copy-label>复制</span></button></div><pre><code>' + escapeHTML(codeLines.join('\n')) + '</code></pre></div>');
         continue;
       }
 
@@ -445,14 +445,15 @@
       window.addEventListener('scroll', update, { passive: true });
       update();
     }
-    document.querySelectorAll('figure.highlight, .md-code').forEach(function (block) {
-      if (block.querySelector('[data-code-copy]')) return;
-      var button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'code-copy';
-      button.dataset.codeCopy = '';
-      button.textContent = '复制代码';
-      block.appendChild(button);
+    document.querySelectorAll('.article__content .highlighter-rouge, .article__content figure.highlight').forEach(function (block) {
+      if (block.querySelector('.code-header')) return;
+      block.classList.add('modern-code-block');
+      var languageMatch = block.className.match(/language-([\w+-]+)/);
+      var language = languageMatch ? languageMatch[1] : block.getAttribute('data-lang') || 'code';
+      var header = document.createElement('div');
+      header.className = 'code-header';
+      header.innerHTML = '<span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-language">' + escapeHTML(language) + '</span><button class="code-copy" type="button" data-code-copy><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor"/><path d="M10.5 5.5v-2a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2" stroke="currentColor" stroke-linecap="round"/></svg><span data-copy-label>复制</span></button>';
+      block.insertBefore(header, block.firstChild);
     });
     document.addEventListener('click', function (event) {
       var button = event.target.closest('[data-code-copy]');
@@ -460,10 +461,27 @@
       var block = button.closest('figure, .md-code, .highlighter-rouge');
       var code = block && block.querySelector('code');
       if (!code) return;
-      navigator.clipboard.writeText(code.innerText).then(function () {
-        button.textContent = '已复制';
-        setTimeout(function () { button.textContent = '复制代码'; }, 1600);
-      }).catch(function () { toast('复制失败，请手动选择代码', 'error'); });
+      var label = button.querySelector('[data-copy-label]') || button;
+      var copied = function () {
+        label.textContent = '已复制';
+        setTimeout(function () { label.textContent = '复制'; }, 1600);
+      };
+      var legacyCopy = function () {
+        var textarea = document.createElement('textarea');
+        textarea.value = code.innerText;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        var success = document.execCommand('copy');
+        textarea.remove();
+        success ? copied() : toast('复制失败，请手动选择代码', 'error');
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code.innerText).then(copied).catch(legacyCopy);
+      } else {
+        legacyCopy();
+      }
     });
   }
 
