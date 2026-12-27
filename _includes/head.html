@@ -21,11 +21,11 @@
   } catch (e) { document.documentElement.dataset.theme = 'light'; }
 </script>
 {%- include snippets/prepend-baseurl.html path='/assets/css/main.css' -%}
-<link rel="stylesheet" href="{{ __return }}">
+<link rel="stylesheet" href="{{ __return }}?v=20261228">
 
 {%- include snippets/get-sources.html -%}
 {%- assign _sources = __return -%}
 <link rel="stylesheet" href="{{ _sources.font_awesome }}" >
 
-<script src="{{ '/assets/js/blog.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/blog.js' | relative_url }}?v=20261228" defer></script>
 {%- include head/custom.html -%}
