@@ -519,7 +519,7 @@
       window.addEventListener('scroll', update, { passive: true });
       update();
     }
-    document.querySelectorAll('.article__content .highlighter-rouge, .article__content figure.highlight').forEach(function (block) {
+    document.querySelectorAll('.article__content div.highlighter-rouge, .article__content figure.highlight').forEach(function (block) {
       if (block.querySelector('.code-header')) return;
       block.classList.add('modern-code-block');
       var languageMatch = block.className.match(/language-([\w+-]+)/);
